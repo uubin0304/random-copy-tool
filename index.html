@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>안녕하세요</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 12px 24px; font-size: 16px; cursor: pointer; }
+    #display { margin-top: 20px; font-size: 18px; color: #333; }
+  </style>
+</head>
+<body>
+  <h2>📋 안녕하세요</h2>
+  <button onclick="copyNext()">한 줄 복사하기</button>
+  <div id="display"></div>
+
+  <script>
+    const rawLines = `
+Success is not given. It’s earned.
+Discipline is the bridge between goals and results.
+Dreams don’t work unless you do.
+Be the energy you want to attract.
+Stay hungry. Stay foolish.
+You become what you believe.
+Winners are not afraid of losing.
+Work in silence. Let success make the noise.
+Don’t wish for it. Work for it.
+Focus on progress, not perfection.
+You are your only limit.
+Start where you are. Use what you have.
+Hustle beats talent when talent doesn’t hustle.
+Success is the sum of small efforts.
+Do something today your future self will thank you for.
+Be so good they can’t ignore you.
+The best way out is always through.
+Don’t be busy. Be productive.
+Comfort is the enemy of progress.
+Great things never come from comfort zones.
+Action is the foundational key to all success.
+It always seems impossible until it’s done.
+You don’t find time. You make it.
+Consistency creates miracles.
+Invest in your mind. It pays the best interest.
+The only way to grow is to step outside your comfort zone.
+Life begins at the end of your excuses.
+Every next level demands a different you.
+What you do daily determines your future.
+Stop waiting. Start creating.
+If not now, then when?
+One day or day one. You decide.
+Think bigger. Start smaller. Move faster.
+Your vibe attracts your tribe.
+Risk is better than regret.
+Doubt kills more dreams than failure ever will.
+Do it with passion or not at all.
+The dream is free, the hustle is sold separately.
+Make it happen. Shock everyone.
+A year from now, you’ll wish you started today.
+Don’t downgrade your dream to match your reality.
+Kill them with success and bury them with a smile.
+Your comfort zone will kill you.
+Clarity comes from action, not thought.
+Better an oops than a what if.
+Don’t let fear decide your future.
+Grind in private. Shine in public.
+Be addicted to bettering yourself.
+Work hard in silence. Let your success be your voice.
+Life rewards those who take action.
+Money follows value. Add value first.
+Build a life you don’t need a vacation from.
+Success loves speed.
+Done is better than perfect.
+You miss 100% of the shots you don’t take.
+Your habits shape your future.
+Chase progress, not approval.
+Fail fast, learn faster.
+Time is money. But focus is gold.
+Turn your pain into power.
+The best revenge is massive success.
+Think less. Do more.
+Direction is more important than speed.
+Create more than you consume.
+The only bad workout is the one that didn’t happen.
+Don’t count the days. Make the days count.
+Fall seven times, stand up eight.
+Growth is uncomfortable, but so is staying stuck.
+Ordinary actions create extraordinary results.
+The grind includes Saturday.
+Learn to rest, not to quit.
+The cost of not following your dream is regret.
+Dream big. Start small. Act now.
+Stay consistent. Results will follow.
+Small steps every day lead to big change.
+Purpose fuels persistence.
+You are one decision away from a totally different life.
+Don’t let a hard day make you forget your vision.
+Courage starts with showing up.
+Your mindset is your greatest asset.
+Stop managing time. Start managing focus.
+The real flex is peace, freedom, and income.
+You can either make excuses or make progress.
+One life. No limits.
+Own your morning. Win your day.
+Show up even when no one claps.
+Build something that outlives you.
+Don’t fear failure. Fear staying the same.
+Discipline equals freedom.
+You don't need more time, just fewer distractions.
+The hustle is real. So are the results.
+Start messy. Learn quickly.
+What you tolerate, you accept.
+Passion is energy. Use it wisely.
+The fastest way to success is one step at a time.
+Results don’t lie. Effort does.
+Your dreams deserve action, not excuses.
+Stay focused and never settle.
+Lead with purpose, not pressure.
+Build the life you can’t wait to wake up to.
+Stay focused. Stay consistent.
+Discomfort is the price of growth.
+Your future is created by what you do today.
+Success doesn’t come from what you do occasionally.
+Push yourself, because no one else will do it for you.
+The best investment is in yourself.
+Silence is powerful when your actions are loud.
+Success starts with self-discipline.
+Don’t fear moving slowly. Fear standing still.
+Build your dreams or someone will hire you to build theirs.
+The key to success is to start before you’re ready.
+Don’t limit your challenges. Challenge your limits.
+Energy flows where attention goes.
+The world rewards those who take risks.
+Your network is your net worth.
+Excuses don’t build empires.
+No pressure, no diamonds.
+Starve your distractions. Feed your focus.
+Don’t chase success. Become it.
+Success is a series of small wins.
+Believe you can and you’re halfway there.
+Everything you want is on the other side of fear.
+Progress, not perfection.
+You can’t pour from an empty cup.
+Don’t adapt to the energy in the room. Influence it.
+The only limit is the one you set yourself.
+Confidence comes from action, not thought.
+A goal without a plan is just a wish.
+Big dreams require big discipline.
+Success doesn’t need permission.
+No one is coming. Start anyway.
+Choose purpose over popularity.
+Start now. Start scared. Just start.
+Discipline is choosing what you want most.
+Consistency is harder when no one is clapping.
+The secret of your success is found in your routine.
+Be the hardest worker in the room.
+No plan B. Just plan A with commitment.
+Never complain about results you didn’t work for.
+Comfort zones are beautiful but nothing grows there.
+Move different if you want different.
+You don't need more motivation, just more commitment.
+Take the risk or lose the chance.
+One step at a time still moves you forward.
+Talk less. Do more.
+Dream it. Believe it. Build it.
+Show up for yourself every single day.
+Make progress, not noise.
+Discipline is the difference between good and great.
+The only competition is who you were yesterday.
+Small efforts repeated daily build empires.
+Growth happens when you’re uncomfortable.
+Don’t stop until you're proud.
+Be a voice, not an echo.
+Work while they sleep. Learn while they party.
+Stop doubting yourself. Start doing.
+Don’t let comfort kill your calling.
+Commit to your vision, not your mood.
+Grind now. Rest later.
+You grow through what you go through.
+Let your hustle speak for you.
+The struggle is part of the story.
+Obsessed is just a word the lazy use for the dedicated.
+Nothing changes if nothing changes.
+Train your mind to see opportunity.
+Success is rented, and rent is due every day.
+Be relentless in your pursuit.
+The price of success is hard work.
+Only the disciplined are truly free.
+A strong mind defeats any excuse.
+Sacrifice now, so you can live better later.
+You don’t rise to the level of your goals.
+You fall to the level of your systems.
+Your results are a reflection of your habits.
+Losers quit when they fail. Winners fail until they win.
+The vision must be bigger than the fear.
+Get comfortable being uncomfortable.
+Become the person your goals require.
+Wake up with purpose.
+Nothing works unless you do.
+Hard work beats everything when talent slacks off.
+Winners focus on winning. Losers focus on winners.
+A little progress each day adds up to big results.
+Success is a mindset, not a finish line.
+Discipline your mind and success will follow.
+Keep going even when it's hard.
+If you quit now, you’ll end up where you started.
+Don't downgrade your dream to fit your reality.
+Upgrade your mindset to match your goals.
+Be loyal to your vision, not your comfort.
+Your effort is your edge.
+Act like it’s already yours.
+Don’t wait for opportunity. Create it.
+Consistency builds character.
+Let your discipline define you.
+Play the long game.
+Be patient with progress.
+Who you become matters more than what you achieve.
+No grind, no glory.
+Make yourself hard to replace.
+Win the day before it begins.
+Let your results speak louder than your words.
+Nothing is stronger than a made-up mind.
+Success is a choice, not a chance.
+Your mindset creates your reality.
+Push through the resistance.
+Action cures fear.
+What you start, finish.
+Own your story.
+Excuses change nothing.
+Success begins with self-belief.
+Be consistent, not occasional.
+Keep showing up.
+Be your future self now.
+Live with intention.
+Sacrifice comfort for growth.
+Hard things build strong people.
+You either evolve or repeat.
+Discipline makes the difference.
+Growth is a daily decision.
+Winners keep moving.
+Prove yourself to yourself, not others.
+What you focus on expands.
+Dreams need deadlines.
+You grow by doing the hard things.
+Average effort = average results.
+Lead your life or life will lead you.
+Do the work. Earn the reward.
+It’s hard. Do it anyway.
+Work until it looks easy.
+Think long-term.
+Consistency over intensity.
+Keep going until it makes sense.
+Greatness takes time.
+Earn it every day.
+Chase the vision, not the money.
+Discipline is rare. Master it.
+Build your edge.
+Keep your goals louder than your doubts.
+Let your hustle be louder than your excuses.
+Be proud, but never satisfied.
+Be undeniable.
+Create momentum, then protect it.
+Your daily routine is your foundation.
+Hustle with heart.
+Progress lives in the uncomfortable.
+Live on purpose, not autopilot.
+Doubt your doubts.
+Be better than your best excuse.
+Outwork your former self.
+Fall in love with the process.
+Success favors the bold.
+Start. Then keep going.
+You owe it to yourself.
+Protect your peace.
+Bet on yourself.
+Give up average.
+Everything counts.
+Build discipline like a muscle.
+The reward is in the repetition.
+Take control or accept what comes.
+Start again as many times as needed.
+Grind with gratitude.
+Earn your confidence.
+Think like a winner.
+Don’t stop because it’s slow.
+The only way is through.
+Be the one who never gives up.
+Wake up with determination.
+Create before you consume.
+Make your future self proud.
+Chase excellence.
+Fuel your purpose daily.
+Be stubborn about your goals.
+Put energy where it matters.
+Ignore the noise.
+Silence is strength.
+Choose courage over comfort.
+Make discomfort your advantage.
+Your goals don’t care how you feel.
+Live like you mean it.
+Get obsessed with self-improvement.
+Be your own motivation.
+Turn obstacles into opportunities.
+You’ve got more in you.
+Choose growth every time.
+Win your own race.
+Every rep matters.
+Take up space.
+Move even when unmotivated.
+Don’t fear failure. Learn from it.
+Keep the promise you made to yourself.
+Show the work, not just the result.
+Move with purpose.
+Act like you're already winning.
+Prove your potential.
+Grind without recognition.
+Vision is everything.
+Play big.
+Build the habit, not just the hype.
+Start before you're confident.
+You were built for more.
+Reset, refocus, restart.
+You don’t need easy, you need possible.
+`.trim().split('\n');
+
+    let shuffled = [];
+    let index = 0;
+
+    function shuffleArray(array) {
+      const clone = [...array];
+      for (let i = clone.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function copyNext() {
+      if (shuffled.length === 0 || index >= shuffled.length) {
+        shuffled = shuffleArray(rawLines);
+        index = 0;
+      }
+
+      const line = shuffled[index++].trim();
+
+      navigator.clipboard.writeText(line).then(() => {
+        document.getElementById('display').innerText =
+          `"${line}" 복사 완료! (${index}/${shuffled.length})`;
+      });
+    }
+  </script>
+</body>
+</html>
